@@ -570,11 +570,9 @@ body.read-only #modeSeg, body.read-only .top-right > kbd, body.read-only .key-hi
 .sc-line{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset calc(1.8s*var(--spd)) var(--ease) .25s}
 .sc-line.a{stroke:var(--sc-a)}.sc-line.b{stroke:var(--sc-b);filter:drop-shadow(0 4px 10px rgba(228,0,0,.35))}
 .sc-dot{stroke:#FFFFFF;stroke-width:2;opacity:0;transition:opacity .4s ease;transition-delay:calc(var(--k)*90ms + .7s)}
-.sc-end{font-size:14px;font-weight:800;text-anchor:end;opacity:0;transition:opacity .5s ease 1.9s}
-.sc-end.a{fill:var(--text-3)}.sc-end.b{fill:var(--red-glow)}
 .rv.in .sc-bar,.landing.static .sc-bar{transform:none}
 .rv.in .sc-line,.landing.static .sc-line{stroke-dashoffset:0}
-.rv.in .sc-val,.landing.static .sc-val,.rv.in .sc-dot,.landing.static .sc-dot,.rv.in .sc-end,.landing.static .sc-end{opacity:1}
+.rv.in .sc-val,.landing.static .sc-val,.rv.in .sc-dot,.landing.static .sc-dot{opacity:1}
 .sc-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:10px;font-size:14px;color:var(--text-2)}
 .sc-leg span{display:inline-flex;align-items:center;gap:8px}
 .sc-leg i{width:14px;height:14px;border-radius:4px;background:var(--sc-a)}
@@ -2433,6 +2431,7 @@ function newSection(type) {
       pills: 'AGG/T4 scope | 4,011\nAccess/T5 scope | 16,790\nTotal | 20,801',
       barsTitle: 'Engineers needed to close in 90 days', barSeries: 'Manual | With upgrade tool', bars: 'AGG/T4 | 23 | 5\nAccess/T5 | 32 | 7',
       lineTitle: 'Cumulative closures by day (same team)', lineSeries: 'Manual (12 engineers) | With tool (12 engineers)', lineX: 'Day',
+      barAxis: '0 | 40 | 5', lineAxis: '-3,000 | 22,000 | 5,000',
       line: '0 | 0 | 0\n15 | 775 | 3,900\n30 | 1,550 | 7,800\n45 | 2,325 | 11,700\n60 | 3,100 | 15,600\n75 | 3,875 | 19,500\n90 | 4,650 | 20,801',
       kpis: '5x | closures per engineer per night, both layers\n55 → 12 | engineers to close 20,801 in 90 days (manual → tool)\n22% | of scope a manual 12-engineer team closes in 90 days' };
     case 'timeline': return { id, type, eyebrow: 'Next steps', title: 'The next', highlight: '90 days', subtitle: 'What we will deliver next, phase by phase.',
@@ -2540,37 +2539,42 @@ function niceScale(max, n = 5) {
   const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(st => st * n >= max) || 10 * mag;
   return { step, top: Math.ceil(max / step) * step };
 }
-function scopeAxis(top, step, W, pl, pr, y) {
+/** Axis from an optional "min | max | step" field, else automatic from 0. */
+function scopeRange(t, max, pad) {
+  const [a, b, c] = String(t || '').split('|').map(x => num(x));
+  if (String(t || '').trim() && b > a && c > 0) return { lo: a, top: b, step: c };
+  const n = niceScale(max * pad); return { lo: 0, top: n.top, step: n.step };
+}
+function scopeAxis(top, step, W, pl, pr, y, lo = 0) {
   let g = '';
-  for (let v = 0; v <= top + 1e-9; v += step) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" class="sc-grid-l"/><text x="${pl - 10}" y="${y(v) + 4}" class="sc-tick">${fmtN(v)}</text>`;
+  for (let v = lo; v <= top + 1e-9; v += step) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" class="sc-grid-l"/><text x="${pl - 10}" y="${y(v) + 4}" class="sc-tick">${fmtN(v)}</text>`;
   return g;
 }
-function scopeBarsSvg(rows) {
+function scopeBarsSvg(rows, axis) {
   const data = rows.map(r => [r[0] || '', num(r[1]), num(r[2])]);
   if (!data.length) return '<div class="chart-empty">Add data: one “category | manual | tool” per line</div>';
   const W = 600, H = 320, pl = 46, pr = 12, pt = 28, pb = 40;
-  const { step, top } = niceScale(Math.max(...data.flatMap(d => [d[1], d[2]])) * 1.12);
-  const y = v => Math.round((pt + (1 - v / top) * (H - pt - pb)) * 10) / 10, base = H - pb;
+  const { lo, step, top } = scopeRange(axis, Math.max(...data.flatMap(d => [d[1], d[2]])), 1.12);
+  const y = v => Math.round((pt + (1 - (v - lo) / (top - lo)) * (H - pt - pb)) * 10) / 10, base = y(Math.max(lo, 0));
   const gw = (W - pl - pr) / data.length, bw = Math.min(110, gw * .36);
   let k = 0;
   const bars = data.map((d, i) => { const cx = pl + gw * (i + .5);
     return [['a', d[1], cx - bw], ['b', d[2], cx]].map(([c, v, x]) => `<rect class="sc-bar ${c}" style="--k:${k++}" x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(0, base - y(v))}" rx="3"/>
       <text class="sc-val" style="--k:${k}" x="${x + bw / 2}" y="${y(v) - 9}">${fmtN(v)}</text>`).join('') +
       `<text class="sc-cat" x="${cx}" y="${H - 12}">${esc(d[0])}</text>`; }).join('');
-  return `<svg class="sc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grouped bar chart">${scopeAxis(top, step, W, pl, pr, y)}<line x1="${pl}" x2="${W - pr}" y1="${base}" y2="${base}" class="sc-axis"/>${bars}</svg>`;
+  return `<svg class="sc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grouped bar chart">${scopeAxis(top, step, W, pl, pr, y, lo)}<line x1="${pl}" x2="${W - pr}" y1="${base}" y2="${base}" class="sc-axis"/>${bars}</svg>`;
 }
-function scopeLineSvg(rows, xLabel) {
+function scopeLineSvg(rows, xLabel, axis) {
   const data = rows.map(r => [r[0] || '', num(r[1]), num(r[2])]);
   if (!data.length) return '<div class="chart-empty">Add data: one “x | manual | tool” per line</div>';
   const W = 600, H = 320, pl = 58, pr = 16, pt = 24, pb = xLabel ? 58 : 40;
-  const { step, top } = niceScale(Math.max(...data.flatMap(d => [d[1], d[2]])) * 1.05);
-  const y = v => Math.round((pt + (1 - v / top) * (H - pt - pb)) * 10) / 10, base = H - pb;
+  const { lo, step, top } = scopeRange(axis, Math.max(...data.flatMap(d => [d[1], d[2]])), 1.05);
+  const y = v => Math.round((pt + (1 - (v - lo) / (top - lo)) * (H - pt - pb)) * 10) / 10, base = H - pb, zero = y(Math.max(lo, 0));
   const x = i => Math.round((data.length === 1 ? (pl + W - pr) / 2 : pl + 14 + i * (W - pl - pr - 28) / (data.length - 1)) * 10) / 10;
-  const series = c => { const j = c === 'a' ? 1 : 2, last = data.length - 1;
+  const series = c => { const j = c === 'a' ? 1 : 2;
     return `<path class="sc-line ${c}" pathLength="1" d="${data.map((d, i) => `${i ? 'L' : 'M'}${x(i)},${y(d[j])}`).join(' ')}"/>` +
-      data.map((d, i) => `<circle class="sc-dot ${c}" style="--k:${i}" cx="${x(i)}" cy="${y(d[j])}" r="6"/>`).join('') +
-      `<text class="sc-end ${c}" x="${x(last) - 10}" y="${y(data[last][j]) + (c === 'a' ? -14 : 22)}">${fmtN(data[last][j])}</text>`; };
-  return `<svg class="sc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart">${scopeAxis(top, step, W, pl, pr, y)}<line x1="${pl}" x2="${W - pr}" y1="${base}" y2="${base}" class="sc-axis"/>
+      data.map((d, i) => `<circle class="sc-dot ${c}" style="--k:${i}" cx="${x(i)}" cy="${y(d[j])}" r="6"/>`).join(''); };
+  return `<svg class="sc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart">${scopeAxis(top, step, W, pl, pr, y, lo)}<line x1="${pl}" x2="${W - pr}" y1="${zero}" y2="${zero}" class="sc-axis"/>
     ${data.map((d, i) => `<text class="sc-xl" x="${x(i)}" y="${base + 22}">${esc(d[0])}</text>`).join('')}
     ${xLabel ? `<text class="sc-xl" x="${(pl + W - pr) / 2}" y="${H - 8}" style="font-weight:600">${esc(xLabel)}</text>` : ''}${series('a')}${series('b')}</svg>`;
 }
@@ -2640,8 +2644,8 @@ function sectionHtml(s, i) {
       const pl = pairs(s.pills), kp = pairs(s.kpis);
       return open + titleHtml(s) + (s.subtitle ? `<p class="lp-sub ${rv()}">${esc(s.subtitle)}</p>` : '') +
         (pl.length ? `<div class="sc-pills ${rv()}">${pl.map(([l, v]) => `<span>${esc(l)}${v ? ` <b>${esc(v)}</b>` : ''}</span>`).join('')}</div>` : '') + `
-        <div class="sc-grid"><div class="chart-card ${rv()}"><div class="chart-t">${esc(s.barsTitle)}</div>${scopeBarsSvg(cols(s.bars))}${scopeLegend(s.barSeries, 'bar')}</div>
-          <div class="chart-card ${rv()}"><div class="chart-t">${esc(s.lineTitle)}</div>${scopeLineSvg(cols(s.line), s.lineX)}${scopeLegend(s.lineSeries, 'line')}</div></div>
+        <div class="sc-grid"><div class="chart-card ${rv()}"><div class="chart-t">${esc(s.barsTitle)}</div>${scopeBarsSvg(cols(s.bars), s.barAxis)}${scopeLegend(s.barSeries, 'bar')}</div>
+          <div class="chart-card ${rv()}"><div class="chart-t">${esc(s.lineTitle)}</div>${scopeLineSvg(cols(s.line), s.lineX, s.lineAxis)}${scopeLegend(s.lineSeries, 'line')}</div></div>
         ${kp.length ? `<div class="sc-kpis">${kp.map(([v, l]) => `<div class="sc-kpi ${rv()}"><div class="sc-kv">${esc(v)}</div><div class="sc-kl">${inlineMd(esc(l))}</div></div>`).join('')}</div>` : ''}
       </div></section>`;
     }
@@ -2851,8 +2855,10 @@ function landingInspector() {
         ta(s, 'pills', 'Scope pills', 3, 'One per line: <code>label | value</code>') +
         f(s, 'barsTitle', 'Bar chart title') + f(s, 'barSeries', 'Bar series: manual | tool') +
         ta(s, 'bars', 'Bars', 3, 'One per line: <code>category | manual | tool</code>') +
+        f(s, 'barAxis', 'Bar axis: min | max | step', 'Automatic') +
         f(s, 'lineTitle', 'Line chart title') + f(s, 'lineSeries', 'Line series: manual | tool') + f(s, 'lineX', 'X-axis label') +
         ta(s, 'line', 'Line points', 7, 'One per line: <code>x | manual | tool</code>') +
+        f(s, 'lineAxis', 'Line axis: min | max | step', 'Automatic') +
         ta(s, 'kpis', 'KPI tiles', 3, 'One per line: <code>value | label</code>');
       case 'timeline': return f(s, 'eyebrow', 'Eyebrow') + f(s, 'title', 'Title') + f(s, 'highlight', 'Highlighted words (red)') + ta(s, 'subtitle', 'Subtitle', 2) +
         (s.phases || []).map((x, pi) => `<div class="ch-ed" data-pidx="${pi}"><div class="ch-h"><span>${icon('calendar', 13)} Phase ${pi + 1}</span><button class="btn ghost icon xs danger" data-act="ph-del" title="Remove phase">${icon('trash', 13)}</button></div>
