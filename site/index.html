@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Embedding</title>
+<title>Provisioning</title>
 <script>try { if (localStorage.getItem('nu-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) { /* default theme */ }</script>
 <!--
   Network Upgrade – NI · Interactive process visualization
@@ -1816,7 +1816,7 @@ function renderHeader() {
   const s = doc.settings, n = stageCount(), cur = activeIds().map(byId).filter(Boolean);
   $('#titleText').textContent = s.title || 'Untitled';
   $('#titleText').title = buildStamp() ? 'Build ' + buildStamp() : '';
-  document.title = 'Embedding';
+  document.title = 'Provisioning';
   $('#subText').textContent = ui.mode === 'edit' ? 'Configure · changes save automatically' : 'Process walkthrough';
   const curName = cur.length > 1 ? cur.map(b => b.heading).join('  ∥  ') : cur[0] ? cur[0].heading : '';
   if (ui.mode === 'present' && ui.showcase) {
