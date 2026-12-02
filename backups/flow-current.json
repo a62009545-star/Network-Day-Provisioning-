@@ -1,7 +1,7 @@
 {
   "version": 1,
   "settings": {
-    "title": "Heena",
+    "title": "Provisioning",
     "logo": "/_blob/52a096f23702833e71aa3e82f725e7a2",
     "speed": "normal",
     "follow": true,
@@ -874,7 +874,8 @@
         "line": "0 | 0 | 0\n15 | 775 | 3,900\n30 | 1,550 | 7,800\n45 | 2,325 | 11,700\n60 | 3,100 | 15,600\n75 | 3,875 | 19,500\n90 | 4,680 | 20,801",
         "kpis": "5x | closures per engineer per night, both layers\n33 FTEs | efforts saved to close 20,801 in 90 days (manual → tool)",
         "lineLabels": "90",
-        "subtitle": ""
+        "subtitle": "",
+        "hidden": true
       },
       {
         "id": "ls8rqtu510n0",
