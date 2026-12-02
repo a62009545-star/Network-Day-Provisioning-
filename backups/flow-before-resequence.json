@@ -1,0 +1,699 @@
+{
+  "version": 1,
+  "settings": {
+    "title": "Network Upgrade – NI",
+    "logo": "",
+    "speed": "normal",
+    "follow": true,
+    "showNumbers": true,
+    "showProgress": true,
+    "snap": true
+  },
+  "blocks": [
+    {
+      "id": "s1",
+      "x": 1,
+      "y": 0,
+      "num": null,
+      "heading": "Plan Raised",
+      "subtitle": "Cygnet",
+      "icon": "people",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "igkp0wh15yv",
+          "type": "heading",
+          "level": 2,
+          "text": "Node Insertion Plan Initiation & Release"
+        },
+        {
+          "id": "is6zuu815yv",
+          "type": "paragraph",
+          "text": "Releasing the Node Insertion (NI) plan for the deployment of a new node in the network."
+        },
+        {
+          "id": "i59g2sq16yf",
+          "type": "image",
+          "src": "/_blob/329b52a0a1c5065604db11cccccea0a2",
+          "caption": ""
+        },
+        {
+          "id": "id9ivyj16qr",
+          "type": "heading",
+          "level": 3,
+          "text": "Key Validation Checks:"
+        },
+        {
+          "id": "iy347tur5u",
+          "type": "bullets",
+          "items": "Validate RFS availability.\nCheck hardware requirements and availability.\nVerify SFP availability and compatibility.\nAssess power requirements and readiness.\nConfirm vendor dependencies and availability.\nRelease the plan upon successful validation."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "x": 398,
+      "y": 0,
+      "num": null,
+      "heading": "Deployment Task",
+      "subtitle": "Cygnet",
+      "icon": "tower",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "ikyq83m19j4",
+          "type": "heading",
+          "level": 2,
+          "text": "Deployment Readiness & Site Feasibility Validation"
+        },
+        {
+          "id": "icts7idb7",
+          "type": "paragraph",
+          "text": "Deployment team evaluates site readiness, infrastructure availability, material readiness, and vendor dependencies before raising the CRQ."
+        },
+        {
+          "id": "ij0fuiy14r",
+          "type": "image",
+          "src": "/_blob/a17d6781e16cbd39efafffdeef3757cd",
+          "caption": ""
+        },
+        {
+          "id": "imjhjiquid",
+          "type": "heading",
+          "level": 3,
+          "text": "Key Validation Checks:"
+        },
+        {
+          "id": "itvk4nrxwj",
+          "type": "bullets",
+          "items": "Ensure material movement and logistics are in place.\nAssess overall site readiness and physical conditions.\nValidate AC location and adequate power availability.\nConfirm fiber availability and laying status.\nVerify RFI readiness."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "x": 800,
+      "y": 0,
+      "num": null,
+      "heading": "CRQ Scheduler",
+      "subtitle": "Cygnet",
+      "icon": "cloud",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "iwzpnnc15yv",
+          "type": "heading",
+          "level": 2,
+          "text": "CRQ Slot Allocation"
+        },
+        {
+          "id": "iiklsoc15yv",
+          "type": "paragraph",
+          "text": "Digital Roaster Deployment team raises the CRQ by selecting the execution date and an available engineer slot based on system-driven auto-rostered engineer availability."
+        },
+        {
+          "id": "i0mlzrm15yv",
+          "type": "image",
+          "src": "/_blob/e2c7f15eb301fcdcd48685e301254550",
+          "caption": ""
+        },
+        {
+          "id": "ivecxzv339",
+          "type": "heading",
+          "level": 3,
+          "text": "Key Activities :"
+        },
+        {
+          "id": "is1a3t315yv",
+          "type": "bullets",
+          "items": "CRQ is created with the selected execution date and engineer allocation.\nDeployment team selects a suitable engineer slot for execution.\nAvailable engineer slots are displayed for the selected execution date.\nAuto-rostered engineer availability is fetched by the system.\n "
+        },
+        {
+          "id": "i8utw2oakt",
+          "type": "image",
+          "src": "/_blob/19d09b6b12a64506e247370ed1583311",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "x": 1201,
+      "y": 0,
+      "num": null,
+      "heading": "CRQ Raised",
+      "subtitle": "CMS",
+      "icon": "calendar",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "ikyrors1sne",
+          "type": "heading",
+          "level": 2,
+          "text": "CRQ Creation & Attribute Auto-Population"
+        },
+        {
+          "id": "if8863g7vd",
+          "type": "paragraph",
+          "text": "CRQ attributes are automatically populated based on the Plan Type, Domain, Layer, and approved combinations, with successful CRQ creation subject to scheduling validation."
+        },
+        {
+          "id": "iqjsfoy1ul6",
+          "type": "image",
+          "src": "/_blob/52b0f5320e6539eabe69865e835b8e8c",
+          "caption": ""
+        },
+        {
+          "id": "irxtp8h15xg",
+          "type": "heading",
+          "level": 3,
+          "text": "Key Activities:"
+        },
+        {
+          "id": "ivbz5m3uha",
+          "type": "bullets",
+          "items": "Successfully create the CRQ upon completion of validations.\nValidate scheduling constraints to ensure the CRQ is not blocked.\nAuto-populate enabled CRQ creation attributes.\nValidate the applicable attribute combination.\nIdentify the Plan Type, Domain, and Layer."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "x": 1601,
+      "y": 1,
+      "num": null,
+      "heading": "Automated Plan & Inventory Validation  ",
+      "subtitle": "CMS",
+      "icon": "shield",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "iu2z05415yv",
+          "type": "heading",
+          "level": 2,
+          "text": "Automated Plan & Inventory Validation  "
+        },
+        {
+          "id": "ia6t2y315yv",
+          "type": "paragraph",
+          "text": "System automatically fetches and validates predefined plan and inventory checkpoints to ensure all mandatory requirements are met before proceeding."
+        },
+        {
+          "id": "ipv8sns1yrs",
+          "type": "heading",
+          "level": 2,
+          "text": ""
+        },
+        {
+          "id": "idvdn1v1d3c",
+          "type": "image",
+          "src": "/_blob/053ae87365ea2b409aeb059fbe0da08f",
+          "caption": ""
+        },
+        {
+          "id": "i7d4amz15yv",
+          "type": "bullets",
+          "items": "Impact on live subscribers assessed\nRollback plan validated\nStakeholder sign-offs attached"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "x": 1600,
+      "y": 380,
+      "num": null,
+      "heading": "Auto Impact Analysis",
+      "subtitle": "CMS",
+      "icon": "server",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "i1dq5m61tnb",
+          "type": "heading",
+          "level": 2,
+          "text": "Automated Impact Analysis & Approval Initiation"
+        },
+        {
+          "id": "ikh4pl4h33",
+          "type": "image",
+          "src": "/_blob/4faec23a5fcbe40268211d73456b2a1c",
+          "caption": ""
+        },
+        {
+          "id": "ihk0wewhg8",
+          "type": "paragraph",
+          "text": "System automatically performs impact analysis to identify affected services and triggers the applicable approval workflows once service identification is complete."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "x": 1180,
+      "y": 380,
+      "num": null,
+      "heading": "MOP Creation ",
+      "subtitle": "MOP AI + InfraSol ",
+      "icon": "router",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": true,
+      "content": [
+        {
+          "id": "ihkzdfz15yv",
+          "type": "heading",
+          "level": 2,
+          "text": "Zero Touch MOP Creation "
+        },
+        {
+          "id": "ir2sc6t15yv",
+          "type": "paragraph",
+          "text": "MOP is automatically generated through InfraSol using MOP AI, which fetches relevant plan data to create the Method of Procedure with minimal manual intervention."
+        },
+        {
+          "id": "ilfo0h6142x",
+          "type": "image",
+          "src": "/_blob/82544b1137255e173a19b72cf47b6750",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "x": 400,
+      "y": 580,
+      "num": null,
+      "heading": "Ready for Network Execution",
+      "subtitle": "",
+      "icon": "document",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "i0urfawttd",
+          "type": "heading",
+          "level": 2,
+          "text": "New"
+        },
+        {
+          "id": "ipq71o31ezl",
+          "type": "paragraph",
+          "text": "Write a short paragraph. Use **bold**, *italic* and lines starting with \"- \" for bullets."
+        },
+        {
+          "id": "it04ikr2554",
+          "type": "image",
+          "src": "/_blob/b150df7be027a6b2f6a1c3c031e2e59e",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "bk8ta6cnev",
+      "x": 1180,
+      "y": 580,
+      "num": null,
+      "heading": "Impacted Party Approval",
+      "subtitle": "CMS",
+      "icon": "router",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": true,
+      "content": [
+        {
+          "id": "i71i8rcnev",
+          "type": "heading",
+          "level": 2,
+          "text": "Automated Approval Initiation"
+        },
+        {
+          "id": "iveycn2nev",
+          "type": "paragraph",
+          "text": "Upon completion of impact analysis, approval requests are automatically triggered with calculated impact details, enabling impacted stakeholders to review the assessment and take appropriate action."
+        },
+        {
+          "id": "i3u41331zw0",
+          "type": "image",
+          "src": "/_blob/8bb73fa0460815fa9182c9531c89161b",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "b60u5am1ek",
+      "x": 20,
+      "y": 580,
+      "num": null,
+      "heading": "Network Execution",
+      "subtitle": "Infrasol",
+      "icon": "document",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "iyakv8wc0m",
+          "type": "heading",
+          "level": 2,
+          "text": "Automated Network Execution & Validation"
+        },
+        {
+          "id": "ix7rsi3luf",
+          "type": "paragraph",
+          "text": "Network execution is carried out automatically through InfraSol, with MOP execution and pre- and post-implementation checks performed to ensure successful deployment and service validation."
+        }
+      ]
+    },
+    {
+      "id": "b1f4zus234j",
+      "x": -340,
+      "y": 580,
+      "num": null,
+      "heading": "CRQ & Task Closure",
+      "subtitle": "CMS",
+      "icon": "document",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "i9ow1nke2j",
+          "type": "heading",
+          "level": 2,
+          "text": "Automated CRQ & Implementation Task Closure"
+        },
+        {
+          "id": "i7onr6ev4o",
+          "type": "paragraph",
+          "text": "Upon successful CRQ completion, associated tasks are automatically closed, ensuring seamless closure of the respective implementation tasks in Cygnet."
+        }
+      ]
+    },
+    {
+      "id": "by8vve8y91",
+      "x": 780,
+      "y": 580,
+      "num": null,
+      "heading": "Digital CAB",
+      "subtitle": "CMS",
+      "icon": "document",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "ida1z831iny",
+          "type": "heading",
+          "level": 2,
+          "text": "Digital CAB"
+        },
+        {
+          "id": "iempwu21mpk",
+          "type": "paragraph",
+          "text": "Digital CAB enables relevent stakeholders to review CRQ details, participate in discussions, track the end-to-end CRQ journey, and take decision through a unified digital platform."
+        },
+        {
+          "id": "i3qaag81rqa",
+          "type": "image",
+          "src": "/_blob/b89c1470a279e2cdbcf08481ec854cbe",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "bqsf6h21yhd",
+      "x": 780,
+      "y": 380,
+      "num": null,
+      "heading": "MOP Validation",
+      "subtitle": "MOP AI + InfraSol",
+      "icon": "router",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "ieo3ig61yhe",
+          "type": "heading",
+          "level": 2,
+          "text": "Automated MOP Validation & Zero-Touch Verification"
+        },
+        {
+          "id": "iwndklq1yhe",
+          "type": "paragraph",
+          "text": "InfraSol automatically validates the generated MOP against predefined parameters and verifies Zero-Touch readiness to ensure execution compliance with minimal manual intervention."
+        },
+        {
+          "id": "i1ycvhy6yg",
+          "type": "image",
+          "src": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "b7u5flz1wy1",
+      "x": 1420,
+      "y": 120,
+      "num": null,
+      "heading": "New step",
+      "subtitle": "Describe this step in one line",
+      "icon": "document",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": false,
+      "content": []
+    },
+    {
+      "id": "bbnau5mq84",
+      "x": -680,
+      "y": 580,
+      "num": null,
+      "heading": "Physical AT",
+      "subtitle": "Cygnet",
+      "icon": "document",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "ili71nw1sx3",
+          "type": "heading",
+          "level": 2,
+          "text": "Infrastructure Acceptance Testing (Infra AT) – Deployment Validation"
+        },
+        {
+          "id": "iii5dxt23w5",
+          "type": "paragraph",
+          "text": "Validate physical infrastructure and deployment readiness by inspecting box installation, fiber connectivity, hardware availability, power tapping, redundancy, and integration parameters."
+        },
+        {
+          "id": "ileounx1v1m",
+          "type": "image",
+          "src": "/_blob/89b1323896b0d037acf3bedb9cca7415",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "b8k7qskzmn",
+      "x": -1020,
+      "y": 580,
+      "num": null,
+      "heading": "RFS – Documentation & Closure Validation",
+      "subtitle": "Cygnet",
+      "icon": "document",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "iom3e95ddh",
+          "type": "heading",
+          "level": 2,
+          "text": "RFS – Documentation & Closure Validation"
+        },
+        {
+          "id": "ib7dxakha9",
+          "type": "paragraph",
+          "text": "Validate RFS documentation and ensure completeness of required inputs, with exceptions routed to the respective teams for resolution before end-to-end closure."
+        },
+        {
+          "id": "i4lsvatkhg",
+          "type": "image",
+          "src": "/_blob/0d974f50010665723c555544f02d642f",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "bkkbwjiz16",
+      "x": -1360,
+      "y": 580,
+      "num": null,
+      "heading": "SQ – Automated Process Checkpoint Validation",
+      "subtitle": "Cygnet",
+      "icon": "document",
+      "thumb": "",
+      "accent": "#E40000",
+      "panel": true,
+      "parallel": false,
+      "content": [
+        {
+          "id": "igmrytqz16",
+          "type": "heading",
+          "level": 2,
+          "text": "SQ – Automated Process Checkpoint Validation"
+        },
+        {
+          "id": "iz7ev4fz16",
+          "type": "paragraph",
+          "text": "Automate validation of 80+ process checkpoints for ECI to ensure adherence to defined process requirements and improve validation efficiency."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "s1",
+      "to": "s2",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "e2",
+      "from": "s2",
+      "to": "s3",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "e3",
+      "from": "s3",
+      "to": "s4",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "e4",
+      "from": "s4",
+      "to": "s5",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "e5",
+      "from": "s5",
+      "to": "s6",
+      "label": "",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "s6",
+      "to": "s7",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "elzr3wo1nc1",
+      "from": "s6",
+      "to": "bk8ta6cnev",
+      "label": "",
+      "fromSide": "bottom",
+      "toSide": "auto"
+    },
+    {
+      "id": "euar91qpyl",
+      "from": "s9",
+      "to": "b60u5am1ek",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "etjomwg1jd5",
+      "from": "bk8ta6cnev",
+      "to": "by8vve8y91",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "e4ko2371sx2",
+      "from": "by8vve8y91",
+      "to": "s9",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "evccoj2u3h",
+      "from": "s7",
+      "to": "bqsf6h21yhd",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "eyr5nr7118f",
+      "from": "bqsf6h21yhd",
+      "to": "s9",
+      "label": "",
+      "fromSide": "auto",
+      "toSide": "top"
+    }
+  ],
+  "order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "bk8ta6cnev",
+    "bqsf6h21yhd",
+    "s9",
+    "by8vve8y91",
+    "b60u5am1ek",
+    "b1f4zus234j",
+    "bbnau5mq84",
+    "b8k7qskzmn",
+    "bkkbwjiz16",
+    "b7u5flz1wy1"
+  ]
+}
